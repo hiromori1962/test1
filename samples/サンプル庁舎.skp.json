@@ -1,0 +1,501 @@
+{
+ "format": "sekisan-project",
+ "version": 1,
+ "info": {
+  "name": "（サンプル）○○庁舎新築工事",
+  "client": "○○市",
+  "location": "○○市○○町",
+  "structure": "RC",
+  "floors": "地上2階",
+  "total_area": 432.0,
+  "price_date": "2026年12月",
+  "author": "",
+  "note": ""
+ },
+ "settings": {
+  "calc_decimals": 2,
+  "estimate_decimals": 1,
+  "opening_min_deduct_area": 0.5,
+  "band_min_deduct_width": 0.05,
+  "amount_rounding": "floor"
+ },
+ "finishes": [
+  {
+   "code": "F-1",
+   "name": "ビニル床シート張り",
+   "spec": "t2.0 熱溶接工法",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "主仕上",
+   "unit_price": 4200,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "F-2",
+   "name": "タイルカーペット張り",
+   "spec": "500角 t6.5",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "主仕上",
+   "unit_price": 5600,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "F-3",
+   "name": "磁器質床タイル張り",
+   "spec": "300角 圧着張り",
+   "unit": "m2",
+   "kamoku": "タイル",
+   "layer": "主仕上",
+   "unit_price": 9800,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "F-4",
+   "name": "床コンクリート直均し仕上げ",
+   "spec": "金ごて",
+   "unit": "m2",
+   "kamoku": "左官",
+   "layer": "主仕上",
+   "unit_price": 900,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "B-1",
+   "name": "ビニル幅木",
+   "spec": "H60",
+   "unit": "m",
+   "kamoku": "内外装",
+   "layer": "主仕上",
+   "unit_price": 850,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "B-2",
+   "name": "ステンレス幅木",
+   "spec": "H100 SUS304",
+   "unit": "m",
+   "kamoku": "金属",
+   "layer": "主仕上",
+   "unit_price": 6500,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "W-1",
+   "name": "せっこうボード張り",
+   "spec": "t12.5 GL工法",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "下地",
+   "unit_price": 2300,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "W-2",
+   "name": "合成樹脂エマルションペイント塗り",
+   "spec": "EP-G 2回",
+   "unit": "m2",
+   "kamoku": "塗装",
+   "layer": "主仕上",
+   "unit_price": 1300,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "W-3",
+   "name": "陶磁器質タイル張り",
+   "spec": "内壁 100角 改良積上げ張り",
+   "unit": "m2",
+   "kamoku": "タイル",
+   "layer": "主仕上",
+   "unit_price": 11000,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "C-1",
+   "name": "せっこうボード張り",
+   "spec": "t9.5 天井下地",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "下地",
+   "unit_price": 1900,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "C-2",
+   "name": "ロックウール化粧吸音板張り",
+   "spec": "t12",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "主仕上",
+   "unit_price": 2900,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "C-3",
+   "name": "けい酸カルシウム板張り",
+   "spec": "t6",
+   "unit": "m2",
+   "kamoku": "内外装",
+   "layer": "下地",
+   "unit_price": 3100,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "C-4",
+   "name": "合成樹脂エマルションペイント塗り",
+   "spec": "EP-G 天井",
+   "unit": "m2",
+   "kamoku": "塗装",
+   "layer": "主仕上",
+   "unit_price": 1400,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "M-1",
+   "name": "塩化ビニル樹脂製廻り縁",
+   "spec": "",
+   "unit": "m",
+   "kamoku": "内外装",
+   "layer": "主仕上",
+   "unit_price": 700,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  },
+  {
+   "code": "X-1",
+   "name": "外装薄塗材E（可とう形）",
+   "spec": "外壁 吹付け",
+   "unit": "m2",
+   "kamoku": "左官",
+   "layer": "主仕上",
+   "unit_price": 2600,
+   "price_type": "サンプル",
+   "price_source": "仮単価（要差替）",
+   "note": ""
+  }
+ ],
+ "openings": [
+  {
+   "code": "AD-1",
+   "name": "アルミ框戸",
+   "width": 1.8,
+   "height": 2.1,
+   "at_floor": true
+  },
+  {
+   "code": "SD-1",
+   "name": "鋼製片開き戸",
+   "width": 0.9,
+   "height": 2.1,
+   "at_floor": true
+  },
+  {
+   "code": "WD-1",
+   "name": "木製片開き戸",
+   "width": 0.8,
+   "height": 2.0,
+   "at_floor": true
+  },
+  {
+   "code": "AW-1",
+   "name": "アルミ引違い窓",
+   "width": 1.8,
+   "height": 1.5,
+   "at_floor": false
+  },
+  {
+   "code": "AW-2",
+   "name": "アルミ滑り出し窓",
+   "width": 0.6,
+   "height": 0.6,
+   "at_floor": false
+  }
+ ],
+ "rooms": [
+  {
+   "floor": "1F",
+   "name": "事務室",
+   "shape": "rect",
+   "width": 10.8,
+   "depth": 7.2,
+   "polygon": "",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 2.7,
+   "baseboard_height": 0.06,
+   "count": 1,
+   "finishes": {
+    "床": [
+     "F-2"
+    ],
+    "幅木": [
+     "B-1"
+    ],
+    "壁": [
+     "W-1",
+     "W-2"
+    ],
+    "天井": [
+     "C-1",
+     "C-2"
+    ],
+    "廻り縁": []
+   },
+   "openings": [
+    {
+     "code": "SD-1",
+     "count": 2
+    },
+    {
+     "code": "AW-1",
+     "count": 4
+    }
+   ],
+   "extras": [
+    {
+     "finish_code": "W-1",
+     "expr": "(0.15*2)*2.7*2",
+     "deduct": false,
+     "note": "独立柱型"
+    },
+    {
+     "finish_code": "W-2",
+     "expr": "(0.15*2)*2.7*2",
+     "deduct": false,
+     "note": "独立柱型"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "floor": "1F",
+   "name": "便所",
+   "shape": "rect",
+   "width": 3.6,
+   "depth": 2.4,
+   "polygon": "",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 2.4,
+   "baseboard_height": 0.06,
+   "count": 1,
+   "finishes": {
+    "床": [
+     "F-3"
+    ],
+    "幅木": [],
+    "壁": [
+     "W-3"
+    ],
+    "天井": [
+     "C-3",
+     "C-4"
+    ],
+    "廻り縁": [
+     "M-1"
+    ]
+   },
+   "openings": [
+    {
+     "code": "WD-1",
+     "count": 1
+    },
+    {
+     "code": "AW-2",
+     "count": 1
+    }
+   ],
+   "extras": [],
+   "note": ""
+  },
+  {
+   "floor": "1F",
+   "name": "廊下・ホール",
+   "shape": "poly",
+   "width": 0.0,
+   "depth": 0.0,
+   "polygon": "0,0; 14.4,0; 14.4,2.4; 3.6,2.4; 3.6,6.0; 0,6.0",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 2.6,
+   "baseboard_height": 0.1,
+   "count": 1,
+   "finishes": {
+    "床": [
+     "F-1"
+    ],
+    "幅木": [
+     "B-2"
+    ],
+    "壁": [
+     "W-1",
+     "W-2"
+    ],
+    "天井": [
+     "C-1",
+     "C-2"
+    ],
+    "廻り縁": []
+   },
+   "openings": [
+    {
+     "code": "AD-1",
+     "count": 1
+    },
+    {
+     "code": "SD-1",
+     "count": 2
+    },
+    {
+     "code": "WD-1",
+     "count": 1
+    }
+   ],
+   "extras": [],
+   "note": ""
+  },
+  {
+   "floor": "2F",
+   "name": "会議室",
+   "shape": "rect",
+   "width": 7.2,
+   "depth": 5.4,
+   "polygon": "",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 2.7,
+   "baseboard_height": 0.06,
+   "count": 2,
+   "finishes": {
+    "床": [
+     "F-2"
+    ],
+    "幅木": [
+     "B-1"
+    ],
+    "壁": [
+     "W-1",
+     "W-2"
+    ],
+    "天井": [
+     "C-1",
+     "C-2"
+    ],
+    "廻り縁": []
+   },
+   "openings": [
+    {
+     "code": "SD-1",
+     "count": 1
+    },
+    {
+     "code": "AW-1",
+     "count": 2
+    }
+   ],
+   "extras": [],
+   "note": ""
+  },
+  {
+   "floor": "R",
+   "name": "機械室",
+   "shape": "rect",
+   "width": 5.4,
+   "depth": 3.6,
+   "polygon": "",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 3.0,
+   "baseboard_height": 0.06,
+   "count": 1,
+   "finishes": {
+    "床": [
+     "F-4"
+    ],
+    "幅木": [],
+    "壁": [
+     "W-2"
+    ],
+    "天井": [],
+    "廻り縁": []
+   },
+   "openings": [
+    {
+     "code": "SD-1",
+     "count": 1
+    }
+   ],
+   "extras": [],
+   "note": ""
+  },
+  {
+   "floor": "外部",
+   "name": "外壁",
+   "shape": "direct",
+   "width": 0.0,
+   "depth": 0.0,
+   "polygon": "",
+   "area": 0.0,
+   "perimeter": 0.0,
+   "ceiling_height": 0,
+   "baseboard_height": 0.1,
+   "count": 1,
+   "finishes": {
+    "床": [],
+    "幅木": [],
+    "壁": [],
+    "天井": [],
+    "廻り縁": []
+   },
+   "openings": [],
+   "extras": [
+    {
+     "finish_code": "X-1",
+     "expr": "(18.0+12.0)*2*7.8",
+     "deduct": false,
+     "note": "外周×高さ"
+    },
+    {
+     "finish_code": "X-1",
+     "expr": "1.8*1.5*8",
+     "deduct": true,
+     "note": "AW-1 ×8"
+    },
+    {
+     "finish_code": "X-1",
+     "expr": "1.8*2.1*1",
+     "deduct": true,
+     "note": "AD-1 ×1"
+    }
+   ],
+   "note": ""
+  }
+ ]
+}
