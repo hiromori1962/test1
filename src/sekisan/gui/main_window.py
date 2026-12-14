@@ -17,7 +17,7 @@ from ..estimate import Estimate, build_estimate
 from ..excel import export_report, export_template, import_workbook
 from ..exchange import export_estimate_csv, import_price_csv
 from ..model import FinishItem, OpeningType, Project
-from ..rules import KAMOKU_ORDER, LAYERS, qty_format
+from ..rules import KAMOKU_ORDER, LAYERS, money_format, qty_format
 from ..sample import sample_project
 from .room_editor import RoomEditor
 from .widgets import Col, ObjectTable
@@ -59,13 +59,15 @@ class InfoTab(QWidget):
         self.int_from.setSpecialValueText("無効")
         self.open_min = QDoubleSpinBox(); self.open_min.setDecimals(2); self.open_min.setSingleStep(0.1)
         self.band_min = QDoubleSpinBox(); self.band_min.setDecimals(3); self.band_min.setSingleStep(0.01)
-        self.amount_mode = QComboBox(); self.amount_mode.addItem("切捨て", "floor"); self.amount_mode.addItem("四捨五入", "round")
+        self.amount_mode = QComboBox()
+        for label, key in [("行わない（基本）", "none"), ("円未満切捨て", "floor"), ("円未満四捨五入", "round")]:
+            self.amount_mode.addItem(label, key)
         s.addRow("計算過程の小数桁（m）", self.calc_dec)
         s.addRow("内訳書数量の小数桁", self.est_dec)
         s.addRow("この数量以上は整数", self.int_from)
         s.addRow("開口部を欠除しない面積（以下, m2）", self.open_min)
         s.addRow("幅木等で欠除しない幅（以下, m）", self.band_min)
-        s.addRow("金額の端数処理", self.amount_mode)
+        s.addRow("細目金額の端数処理", self.amount_mode)
         for w in (self.calc_dec, self.est_dec, self.int_from, self.open_min, self.band_min):
             w.valueChanged.connect(self._changed)
         self.amount_mode.currentIndexChanged.connect(self._changed)
@@ -88,7 +90,7 @@ class InfoTab(QWidget):
         self.int_from.setValue(st.estimate_integer_from)
         self.open_min.setValue(st.opening_min_deduct_area)
         self.band_min.setValue(st.band_min_deduct_width)
-        self.amount_mode.setCurrentIndex(0 if st.amount_rounding == "floor" else 1)
+        self.amount_mode.setCurrentIndex(max(self.amount_mode.findData(st.amount_rounding), 0))
         self._loading = False
 
     def _changed(self, *_):
@@ -139,7 +141,7 @@ class EstimateTab(QWidget):
         fmap = project.finish_map()
         self.tree.clear()
         for g in est.groups:
-            top = QTreeWidgetItem([g.kamoku, "", "", "", "", f"{g.total:,}", ""])
+            top = QTreeWidgetItem([g.kamoku, "", "", "", "", money_format(g.total), ""])
             fnt = top.font(0); fnt.setBold(True)
             for c in range(7):
                 top.setFont(c, fnt)
@@ -148,7 +150,7 @@ class EstimateTab(QWidget):
                 f = fmap[r.code]
                 src = " / ".join(x for x in (f.price_type, f.price_source) if x)
                 it = QTreeWidgetItem([f"{r.code} {r.name}", r.spec, qty_format(r.qty, project.settings),
-                                      r.unit, f"{r.unit_price:,.0f}", f"{r.amount:,}", src])
+                                      r.unit, money_format(r.unit_price), money_format(r.amount), src])
                 for c in (2, 4, 5):
                     it.setTextAlignment(c, Qt.AlignRight)
                 if r.unit_price <= 0:
@@ -156,7 +158,7 @@ class EstimateTab(QWidget):
                 top.addChild(it)
             self.tree.addTopLevelItem(top)
             top.setExpanded(True)
-        self.total.setText(f"直接工事費（仕上げ）合計　{est.total:,} 円　　"
+        self.total.setText(f"直接工事費（仕上げ）合計　{money_format(est.total)} 円　　"
                            f"（{len(est.takeoff.lines)} 拾い行／警告 {len(est.warnings)} 件）")
 
         self.lines.setRowCount(len(est.takeoff.lines))
@@ -292,7 +294,7 @@ class MainWindow(QMainWindow):
         self.room_tab.show_result(self.estimate.takeoff)
         self.est_tab.show(self.project, self.estimate)
         self.statusBar().showMessage(
-            f"仕上げ直接工事費 {self.estimate.total:,} 円　｜　室 {len(self.project.rooms)}　"
+            f"仕上げ直接工事費 {money_format(self.estimate.total)} 円　｜　室 {len(self.project.rooms)}　"
             f"仕上げ {len(self.project.finishes)}　警告 {len(self.estimate.warnings)}")
 
     def _next_code(self, prefix):

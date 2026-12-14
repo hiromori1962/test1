@@ -15,9 +15,10 @@
  "settings": {
   "calc_decimals": 2,
   "estimate_decimals": 1,
+  "estimate_integer_from": 100,
   "opening_min_deduct_area": 0.5,
   "band_min_deduct_width": 0.05,
-  "amount_rounding": "floor"
+  "amount_rounding": "none"
  },
  "finishes": [
   {

@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 
 from .estimate import Estimate, build_estimate
 from .model import ExtraLine, FinishItem, OpeningType, Project, Room, RoomOpening
-from .rules import PARTS, estimate_qty_decimals
+from .rules import PARTS, estimate_qty_decimals, money_numfmt
 
 THIN = Side(style="thin", color="808080")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
@@ -78,8 +78,8 @@ def export_report(project: Project, path: str | Path, est: Estimate | None = Non
         ws.cell(i, 1, k).font = Font(name=FONT, bold=True)
         c = ws.cell(i, 2, v)
         c.font = Font(name=FONT)
-        if isinstance(v, int):
-            c.number_format = "#,##0"
+        if isinstance(v, (int, float)) and k != "延べ面積(m2)":
+            c.number_format = money_numfmt(v)
 
     # 内訳書
     ws, r = _sheet(wb, "内訳書", ["名称", "摘要", "数量", "単位", "単価", "金額", "備考"],
@@ -94,18 +94,21 @@ def export_report(project: Project, path: str | Path, est: Estimate | None = Non
         r += 1
         for row in g.rows:
             nf[2] = qfmt(row.qty)
+            nf[4] = money_numfmt(row.unit_price)
+            nf[5] = money_numfmt(row.amount)
             _put(ws, r, [row.name, row.spec, row.qty, row.unit, row.unit_price, row.amount, row.note], nf)
             r += 1
-        _put(ws, r, ["　計", "", None, "", None, g.total, ""], nf, bold=True)
+        _put(ws, r, ["　計", "", None, "", None, g.total, ""], ["", "", "", "", "", money_numfmt(g.total)], bold=True)
         r += 2
-    _put(ws, r, ["直接工事費（仕上げ）合計", "", None, "", None, est.total, ""], nf, fill=HEAD_FILL, bold=True)
+    _put(ws, r, ["直接工事費（仕上げ）合計", "", None, "", None, est.total, ""],
+         ["", "", "", "", "", money_numfmt(est.total)], fill=HEAD_FILL, bold=True)
 
     # 科目別集計
     ws, r = _sheet(wb, "科目別", ["科目", "金額"], [24, 16], "科目別内訳")
     for g in est.groups:
-        _put(ws, r, [g.kamoku, g.total], ["", "#,##0"])
+        _put(ws, r, [g.kamoku, g.total], ["", money_numfmt(g.total)])
         r += 1
-    _put(ws, r, ["合計", est.total], ["", "#,##0"], fill=HEAD_FILL, bold=True)
+    _put(ws, r, ["合計", est.total], ["", money_numfmt(est.total)], fill=HEAD_FILL, bold=True)
 
     # 拾い表
     ws, r = _sheet(wb, "拾い表", ["階", "室名", "部位", "コード", "名称", "計算式", "1室数量", "室数", "数量", "単位"],

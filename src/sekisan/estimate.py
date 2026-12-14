@@ -5,7 +5,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .model import Project
-from .rules import amount, kamoku_index, rnd, round_estimate_qty
+from .rules import amount, dsum, kamoku_index, rnd, round_estimate_qty
 from .takeoff import TakeoffResult, takeoff
 
 
@@ -17,7 +17,7 @@ class EstimateRow:
     qty: float
     unit: str
     unit_price: float
-    amount: int
+    amount: float
     note: str = ""
 
 
@@ -27,8 +27,8 @@ class KamokuGroup:
     rows: list[EstimateRow] = field(default_factory=list)
 
     @property
-    def total(self) -> int:
-        return sum(r.amount for r in self.rows)
+    def total(self) -> float:
+        return dsum(r.amount for r in self.rows)
 
 
 @dataclass
@@ -37,8 +37,8 @@ class Estimate:
     takeoff: TakeoffResult
 
     @property
-    def total(self) -> int:
-        return sum(g.total for g in self.groups)
+    def total(self) -> float:
+        return dsum(g.total for g in self.groups)
 
     @property
     def warnings(self) -> list[str]:

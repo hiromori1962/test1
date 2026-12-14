@@ -37,8 +37,8 @@ class Settings:
     opening_min_deduct_area: float = 0.5
     # 幅木・回り縁等による仕上げの欠除が幅この値以下ならないものとする (m)
     band_min_deduct_width: float = 0.05
-    # 金額の端数処理: "floor"(切捨て) / "round"(四捨五入)
-    amount_rounding: str = "floor"
+    # 細目金額の端数処理: "none"(行わない・基本) / "floor"(円未満切捨て) / "round"(円未満四捨五入)
+    amount_rounding: str = "none"
 
 
 def rnd(x: float, decimals: int = 2) -> float:
@@ -64,9 +64,33 @@ def qty_format(qty: float, s: "Settings") -> str:
     return f"{qty:,.{estimate_qty_decimals(qty, s)}f}"
 
 
-def amount(qty: float, price: float, mode: str = "floor") -> int:
+def amount(qty: float, price: float, mode: str = "none") -> float:
+    """細目金額 = 数量 × 単価。基本は端数処理を行わない（Decimal で誤差なく計算）。"""
     v = Decimal(str(qty)) * Decimal(str(price))
-    return int(v.quantize(Decimal(1), rounding=ROUND_DOWN if mode == "floor" else ROUND_HALF_UP))
+    if mode == "floor":
+        v = v.quantize(Decimal(1), rounding=ROUND_DOWN)
+    elif mode == "round":
+        v = v.quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    return float(v)
+
+
+def dsum(values) -> float:
+    """金額の合計（浮動小数点の誤差を出さない）。"""
+    return float(sum((Decimal(str(v)) for v in values), Decimal(0)))
+
+
+def money_decimals(v: float) -> int:
+    exp = Decimal(str(v)).normalize().as_tuple().exponent
+    return max(0, -exp)
+
+
+def money_format(v: float) -> str:
+    return f"{v:,.{money_decimals(v)}f}"
+
+
+def money_numfmt(v: float) -> str:
+    d = money_decimals(v)
+    return "#,##0" + ("." + "0" * d if d else "")
 
 
 def kamoku_index(k: str) -> int:

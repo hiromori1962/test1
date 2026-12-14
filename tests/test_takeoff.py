@@ -39,7 +39,10 @@ def test_rounding_half_up():
     assert rnd(2.345) == 2.35
     assert rnd(2.344) == 2.34
     assert rnd(0.125, 2) == 0.13
-    assert amount(12.3, 1001) == 12312
+    assert amount(12.3, 1001) == 12312.3          # 基本: 端数処理しない
+    assert amount(12.3, 1001, "floor") == 12312
+    assert amount(12.5, 1001, "round") == 12513
+    assert amount(47.5, 4205) == 199737.5
 
 
 def test_expr():
@@ -133,3 +136,19 @@ def test_estimate_uses_integer_over_100():
     assert rows["F-2"].qty == 156       # 155.52 → 156
     assert rows["F-1"].qty == 47.5
     assert rows["F-2"].amount == 156 * 5600
+
+
+def test_amount_no_rounding_and_exact_totals():
+    from sekisan.rules import dsum, money_format, money_numfmt
+    p = sample_project()
+    p.finish_map()["F-1"].unit_price = 4205      # 47.5 × 4205 = 199,737.5
+    p.finish_map()["B-1"].unit_price = 850.3     # 82.8 × 850.3 = 70,404.84
+    est = build_estimate(p)
+    rows = {r.code: r for g in est.groups for r in g.rows}
+    assert rows["F-1"].amount == 199737.5
+    assert rows["B-1"].amount == 70404.84
+    assert est.total == dsum(r.amount for g in est.groups for r in g.rows)
+    assert money_format(199737.5) == "199,737.5"
+    assert money_format(70404.84) == "70,404.84"
+    assert money_format(84280.0) == "84,280"
+    assert money_numfmt(84280.0) == "#,##0" and money_numfmt(0.5) == "#,##0.0"
