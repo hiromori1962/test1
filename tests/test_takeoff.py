@@ -110,3 +110,26 @@ def test_save_load_roundtrip(tmp_path):
     p2 = Project.load(path)
     assert p2 == p
     assert build_estimate(p2).total == build_estimate(p).total
+
+
+def test_estimate_qty_digits():
+    from sekisan.rules import Settings, qty_format, round_estimate_qty
+    s = Settings()
+    assert round_estimate_qty(8.64, s) == 8.6
+    assert round_estimate_qty(99.94, s) == 99.9
+    assert round_estimate_qty(99.95, s) == 100
+    assert round_estimate_qty(155.52, s) == 156
+    assert round_estimate_qty(302.49, s) == 302
+    assert qty_format(round_estimate_qty(155.52, s), s) == "156"
+    assert qty_format(round_estimate_qty(47.52, s), s) == "47.5"
+    assert qty_format(1234.0, s) == "1,234"
+    s.estimate_integer_from = 0
+    assert round_estimate_qty(155.52, s) == 155.5
+
+
+def test_estimate_uses_integer_over_100():
+    est = build_estimate(sample_project())
+    rows = {r.code: r for g in est.groups for r in g.rows}
+    assert rows["F-2"].qty == 156       # 155.52 → 156
+    assert rows["F-1"].qty == 47.5
+    assert rows["F-2"].amount == 156 * 5600

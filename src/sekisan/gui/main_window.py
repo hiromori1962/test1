@@ -17,7 +17,7 @@ from ..estimate import Estimate, build_estimate
 from ..excel import export_report, export_template, import_workbook
 from ..exchange import export_estimate_csv, import_price_csv
 from ..model import FinishItem, OpeningType, Project
-from ..rules import KAMOKU_ORDER, LAYERS
+from ..rules import KAMOKU_ORDER, LAYERS, qty_format
 from ..sample import sample_project
 from .room_editor import RoomEditor
 from .widgets import Col, ObjectTable
@@ -55,15 +55,18 @@ class InfoTab(QWidget):
         s = QFormLayout(sbox)
         self.calc_dec = QSpinBox(); self.calc_dec.setRange(0, 4)
         self.est_dec = QSpinBox(); self.est_dec.setRange(0, 3)
+        self.int_from = QDoubleSpinBox(); self.int_from.setRange(0, 1e6); self.int_from.setDecimals(0)
+        self.int_from.setSpecialValueText("無効")
         self.open_min = QDoubleSpinBox(); self.open_min.setDecimals(2); self.open_min.setSingleStep(0.1)
         self.band_min = QDoubleSpinBox(); self.band_min.setDecimals(3); self.band_min.setSingleStep(0.01)
         self.amount_mode = QComboBox(); self.amount_mode.addItem("切捨て", "floor"); self.amount_mode.addItem("四捨五入", "round")
         s.addRow("計算過程の小数桁（m）", self.calc_dec)
         s.addRow("内訳書数量の小数桁", self.est_dec)
+        s.addRow("この数量以上は整数", self.int_from)
         s.addRow("開口部を欠除しない面積（以下, m2）", self.open_min)
         s.addRow("幅木等で欠除しない幅（以下, m）", self.band_min)
         s.addRow("金額の端数処理", self.amount_mode)
-        for w in (self.calc_dec, self.est_dec, self.open_min, self.band_min):
+        for w in (self.calc_dec, self.est_dec, self.int_from, self.open_min, self.band_min):
             w.valueChanged.connect(self._changed)
         self.amount_mode.currentIndexChanged.connect(self._changed)
 
@@ -82,6 +85,7 @@ class InfoTab(QWidget):
         st = p.settings
         self.calc_dec.setValue(st.calc_decimals)
         self.est_dec.setValue(st.estimate_decimals)
+        self.int_from.setValue(st.estimate_integer_from)
         self.open_min.setValue(st.opening_min_deduct_area)
         self.band_min.setValue(st.band_min_deduct_width)
         self.amount_mode.setCurrentIndex(0 if st.amount_rounding == "floor" else 1)
@@ -98,6 +102,7 @@ class InfoTab(QWidget):
         st = p.settings
         st.calc_decimals = self.calc_dec.value()
         st.estimate_decimals = self.est_dec.value()
+        st.estimate_integer_from = self.int_from.value()
         st.opening_min_deduct_area = self.open_min.value()
         st.band_min_deduct_width = self.band_min.value()
         st.amount_rounding = self.amount_mode.currentData()
@@ -142,7 +147,7 @@ class EstimateTab(QWidget):
             for r in g.rows:
                 f = fmap[r.code]
                 src = " / ".join(x for x in (f.price_type, f.price_source) if x)
-                it = QTreeWidgetItem([f"{r.code} {r.name}", r.spec, f"{r.qty:,.{project.settings.estimate_decimals}f}",
+                it = QTreeWidgetItem([f"{r.code} {r.name}", r.spec, qty_format(r.qty, project.settings),
                                       r.unit, f"{r.unit_price:,.0f}", f"{r.amount:,}", src])
                 for c in (2, 4, 5):
                     it.setTextAlignment(c, Qt.AlignRight)

@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 
 from .estimate import Estimate, build_estimate
 from .model import ExtraLine, FinishItem, OpeningType, Project, Room, RoomOpening
-from .rules import PARTS
+from .rules import PARTS, estimate_qty_decimals
 
 THIN = Side(style="thin", color="808080")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
@@ -84,11 +84,16 @@ def export_report(project: Project, path: str | Path, est: Estimate | None = Non
     # 内訳書
     ws, r = _sheet(wb, "内訳書", ["名称", "摘要", "数量", "単位", "単価", "金額", "備考"],
                    [30, 30, 10, 6, 12, 14, 20], f"内訳書　{info.name}")
-    nf = ["", "", "#,##0.0" if project.settings.estimate_decimals == 1 else "#,##0.00", "", "#,##0", "#,##0", ""]
+    def qfmt(q):
+        d = estimate_qty_decimals(q, project.settings)
+        return "#,##0" + ("." + "0" * d if d else "")
+
+    nf = ["", "", "#,##0.0", "", "#,##0", "#,##0", ""]
     for g in est.groups:
         _put(ws, r, [g.kamoku, "", None, "", None, None, ""], fill=SUB_FILL, bold=True)
         r += 1
         for row in g.rows:
+            nf[2] = qfmt(row.qty)
             _put(ws, r, [row.name, row.spec, row.qty, row.unit, row.unit_price, row.amount, row.note], nf)
             r += 1
         _put(ws, r, ["　計", "", None, "", None, g.total, ""], nf, bold=True)
@@ -117,7 +122,7 @@ def export_report(project: Project, path: str | Path, est: Estimate | None = Non
                    [14, 8, 28, 28, 12, 6], "仕上げ数量集計表")
     for g in est.groups:
         for row in g.rows:
-            _put(ws, r, [g.kamoku, row.code, row.name, row.spec, row.qty, row.unit], [""] * 4 + ["#,##0.00", ""])
+            _put(ws, r, [g.kamoku, row.code, row.name, row.spec, row.qty, row.unit], [""] * 4 + [qfmt(row.qty), ""])
             r += 1
 
     # 仕上表

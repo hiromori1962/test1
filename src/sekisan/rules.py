@@ -29,8 +29,10 @@ LAYERS = [LAYER_FINISH, LAYER_BASE]
 class Settings:
     # 計測・計算は m 単位、小数点以下第2位（第3位四捨五入）
     calc_decimals: int = 2
-    # 内訳書記載数量の小数桁
+    # 内訳書記載数量の小数桁（基本は小数点以下第1位）
     estimate_decimals: int = 1
+    # 数量がこの値以上は整数とする（0 で無効）
+    estimate_integer_from: float = 100
     # 1か所当たり内法面積がこの値以下の開口部は主仕上げを欠除しない (m2)
     opening_min_deduct_area: float = 0.5
     # 幅木・回り縁等による仕上げの欠除が幅この値以下ならないものとする (m)
@@ -43,6 +45,23 @@ def rnd(x: float, decimals: int = 2) -> float:
     """四捨五入（銀行丸めでなく、基準どおりの四捨五入）。"""
     q = Decimal(1).scaleb(-decimals)
     return float(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def estimate_qty_decimals(qty: float, s: "Settings") -> int:
+    """内訳書数量の桁数: 基本は小数点以下第1位、100 以上は整数。"""
+    if s.estimate_integer_from and abs(qty) >= s.estimate_integer_from:
+        return 0
+    return s.estimate_decimals
+
+
+def round_estimate_qty(qty: float, s: "Settings") -> float:
+    q = rnd(qty, estimate_qty_decimals(qty, s))
+    # 丸めで 99.95→100.0 のように閾値に達した場合も整数表記に揃える
+    return rnd(q, estimate_qty_decimals(q, s))
+
+
+def qty_format(qty: float, s: "Settings") -> str:
+    return f"{qty:,.{estimate_qty_decimals(qty, s)}f}"
 
 
 def amount(qty: float, price: float, mode: str = "floor") -> int:

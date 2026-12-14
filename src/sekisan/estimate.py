@@ -5,7 +5,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 from .model import Project
-from .rules import amount, kamoku_index, rnd
+from .rules import amount, kamoku_index, rnd, round_estimate_qty
 from .takeoff import TakeoffResult, takeoff
 
 
@@ -62,7 +62,7 @@ def build_estimate(project: Project) -> Estimate:
     for f in sorted(project.finishes, key=lambda f: (kamoku_index(f.kamoku), order[f.code])):
         if f.code not in sums:
             continue
-        q = rnd(sums[f.code], s.estimate_decimals)
+        q = round_estimate_qty(sums[f.code], s)
         if f.unit_price <= 0:
             result.warnings.append(f"{f.code} {f.name}: 単価が未設定です")
         g = groups.setdefault(f.kamoku, KamokuGroup(f.kamoku))
